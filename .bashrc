@@ -34,7 +34,7 @@ fi
 #############
 
 # Shortcut to dotfiles repo
-alias dotfiles='/usr/bin/git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'		
+alias dotfiles='/usr/bin/git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
 
 # Connect to UPClink via openfortivpn. Needs sudo
 alias upclink="sudo openfortivpn myupclink.upc.edu:443 --saml-login"
@@ -56,7 +56,7 @@ dotfiles-upd() {
     echo
     dotfiles diff --cached --stat
     echo
-    read -p "Press Enter to commit, Ctrl+C to cancel"
+    read -p "Press Enter to commit & push, Ctrl+C to cancel"
     dotfiles commit -m "update: $(date '+%Y-%m-%d %H:%M')" && dotfiles push
 }
 
