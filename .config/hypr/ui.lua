@@ -23,6 +23,14 @@ hl.window_rule({
 	size = {1000, 700},
 })
 
+-- Fullscreen satty windows
+hl.window_rule({
+    name = "satty_fullscreen",
+    match = { class = "com.gabm.satty" },
+    float = true,
+    fullscreen = true,
+    no_anim = false,
+})
 -- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
@@ -97,13 +105,25 @@ hl.workspace_rule({ workspace = "6", monitor = "DP-1", persistent = true, defaul
 -----------------
 
 -- Noctalia specific
+--hl.layer_rule({
+--  name = "noctalia",
+--  match = {
+--    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+--  },
+--  no_anim = true,		-- Disable hyprland anims to favor noctalia's own
+--  ignore_alpha = 0.5,
+--  blur = true,
+--  blur_popups = true,
+--})
+
+-- Quickshell Liquid Glass surfaces
 hl.layer_rule({
-  name = "noctalia",
+  name = "quickshell-glass",
   match = {
-    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+    namespace = "^qs-glass-.+$",
   },
-  no_anim = true,		-- Disable hyprland anims to favor noctalia's own
-  ignore_alpha = 0.5,
+  no_anim = true,		-- Let QML springs handle surface motion
+  ignore_alpha = 0.095,		-- Blurs clear glass (>=0.10) while ignoring soft ambient shadow (<=0.085)
   blur = true,
   blur_popups = true,
 })

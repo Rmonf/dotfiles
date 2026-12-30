@@ -9,18 +9,20 @@ require("workspaces")
 require("visuals")
 require("misc")
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
+-- For Matugen Color templates (colors.lua does not exist until matugen has run once)
+if package.searchpath("colors", package.path) then
+    require("colors").apply_theme()
+end
 
 
--- Noctalia theme overrides
+-- Theme overrides
 
-hl.config({
+--hl.config({
 
-general = {
-	col = { 
-		inactive_border = "rgba(595959aa)", 
-		active_border   = { colors = {"rgba(33ccffee)", "rgba(253,93,180,0.95)"}, angle = 135 },
-		},
-	},
-})
+--general = {
+--	col = { 
+--		inactive_border = "rgba(595959aa)", 
+--		active_border   = { colors = {"rgba(33ccffee)", "rgba(253,93,180,0.95)"}, angle = 135 },
+--		},
+--	},
+--})

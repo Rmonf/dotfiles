@@ -39,9 +39,10 @@ hl.config({
 
         blur = {
             enabled   = true,
-            size      = 4,
+            size      = 7,
             passes    = 2,
-            vibrancy  = 0.1696,
+            vibrancy  = 0.25,
+	    noise     = 0.015,
         },
     },
     animations = {
@@ -88,8 +89,8 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 -- Cosmetic Window Rules --
 ---------------------------
 
-hl.window_rule({ match = { class = "kitty" },			opacity = "0.85 0.85" })
-hl.window_rule({ match = { class = "yazi" },			opacity = "0.95 0.95" })
+hl.window_rule({ match = { class = "kitty" },			opacity = "1.00 0.90" })
+hl.window_rule({ match = { class = "yazi" },			opacity = "1.00 0.95" })
 hl.window_rule({ match = { class = "vivaldi-stable" },		opacity = "1.00 1.10" })
 hl.window_rule({ match = { class = "code-oss" },		opacity = "1.00 1.15" })
 hl.window_rule({ match = { class = "thunar|Thunar" },		opacity = "0.85 0.70" })

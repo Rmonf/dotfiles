@@ -50,17 +50,44 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 
+-- Quickshell components --
+---------------------------
+
+hl.bind(mainMod .. "+ H", 	hl.dsp.exec_cmd("qs ipc call shell toggleHome"))	            -- Control center (Home)
+hl.bind(mainMod .. "+ B", 	hl.dsp.exec_cmd("qs ipc call shell toggleBar"))		            -- Toggle topbar
+hl.bind(mainMod .. "+ SHIFT + B",   hl.dsp.exec_cmd("qs ipc call shell toggleBarMode"))	    -- Switch topbar modes
+hl.bind(mainMod .. "+ SPACE", 	    hl.dsp.exec_cmd("qs ipc call shell toggleLauncher"))	-- Toggle Launcher
+
+-- Window switcher: hold ALT, tap TAB, release ALT to switch.
+-- Quickshell reads these as Hyprland events, so no process is spawned. The release bind is
+-- only enabled between ALT + Tab and the next ALT release; normal ALT use never triggers it.
+local switcherRelease
+switcherRelease = hl.bind("code:64", function()		-- 64 = left ALT; "Alt_L" would not fire while TAB is still held
+    switcherRelease:set_enabled(false)
+    hl.dispatch(hl.dsp.event("qs-switcher:release"))
+end, { release = true, non_consuming = true, transparent = true, ignore_mods = true, dont_inhibit = true })
+switcherRelease:set_enabled(false)
+
+hl.bind("ALT + Tab", function()
+    switcherRelease:set_enabled(true)
+    hl.dispatch(hl.dsp.event("qs-switcher:next"))
+end)
+
+hl.bind(mainMod .. "+ comma",   hl.dsp.exec_cmd("qs ipc call shell togglePlayground"))          -- Open settings menu
+
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim -t ppm - | satty -f -'"))   -- Screenshot || annotate
+--hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/quickshell/scripts/screenshot.sh"))   -- Screenshot || annotate
 
 -- Noctalia components --
 -------------------------
 
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))			-- Launcher
-hl.bind(mainMod .. "+ H", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))			-- Control center (Home)
-hl.bind(mainMod .. "+ comma", hl.dsp.exec_cmd("noctalia msg settings-toggle"))				-- Settings
-hl.bind("ALT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))				-- Window switcher
-hl.bind(mainMod .. "+ B", hl.dsp.exec_cmd("noctalia msg bar-toggle topbar"))				-- Toggle default bar	
+--hl.bind(mainMod .. "+ SHIFT + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))	    -- Launcher
+--hl.bind(mainMod .. "+ SHIFT + H", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))	-- Control center (Home)
+--hl.bind(mainMod .. "+ comma", hl.dsp.exec_cmd("noctalia msg settings-toggle"))                    -- Settings
+--hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))				-- Window switcher
+--hl.bind(mainMod .. "+ SHIFT + B", hl.dsp.exec_cmd("noctalia msg bar-toggle topbar"))		        -- Toggle default bar	
 
-hl.bind(mainMod .. "+ SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
+--hl.bind(mainMod .. "+ SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
 
 -- Multimedia keys for volume and LCD brightness --
 ---------------------------------------------------

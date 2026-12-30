@@ -1,0 +1,23 @@
+[general]
+# Start fullscreen
+fullscreen = true
+# Start with crop selected: drag to snip a region, or skip crop to annotate/copy fullscreen
+initial-tool = "crop"
+# Output directory & filename pattern
+output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H-%M-%S.png"
+copy-command = "wl-copy"
+# Close after copying/saving
+early-exit = true
+# Binds
+actions-on-enter = ["save-to-clipboard", "exit"]
+actions-on-escape = ["exit"]
+actions-on-right-click = ["save-to-clipboard", "exit"]
+brush-smooth-history-size = 5
+notification-thumbnail = "screenshot"
+
+[style]
+corner-radius = 22
+
+[font]
+family = "Noto Sans"
+style = "Regular"
