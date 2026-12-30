@@ -10,8 +10,13 @@
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
-PS1='[\u@\h \W]\$ '
 
+#PS1='[\u@\h \W]\$ '
+
+#
+####
+
+PS1="\[\e[1;37m\]\u@\h \[\e[1;34m\]\w\n\[\e[37m\]\$ \[\e[33m\]❯\[\e[0m\] "
 
 #  LOAD FILES  #
 ################
@@ -63,3 +68,10 @@ function y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
 	command rm -f -- "$tmp"
 }
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/rmonf/.local/bin:$PATH"
+
+# Activate mise (per-folder tool versions) if installed
+command -v mise >/dev/null && eval "$(mise activate bash)"
